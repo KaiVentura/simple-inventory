@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeyTech Inventory System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+       
+        .navbar {
+            width: 100%;
+            background: #0f172a; 
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #ffffff; 
+            object-fit: cover;
+        }
+
+        .store-name {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+    
+        .main-content {
+            padding: 40px 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .inventory-container {
+            width: 100%;
+            max-width: 750px;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #0f172a;
+            font-size: 28px;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #3b82f6;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            opacity: 0.9;
+        }
+
+        .btn-add { background: #3b82f6; }       
+        .btn-filter { background: #f59e0b; }    
+        .btn-reset { background: #64748b; }     
+
+        hr {
+            margin: 25px 0;
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        h3 {
+            margin-bottom: 15px;
+            color: #334155;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        table th {
+            background: #0f172a;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px;
+        }
+
+        .low-stock {
+            color: #ef4444;
+            font-weight: bold;
+            background: #fef2f2;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-ok { background: #dcfce7; color: #15803d; }
+        .status-low { background: #fee2e2; color: #b91c1c; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <img class="nav-logo" src="keytech.png" alt="Logo">
+        <span class="store-name">KeyTech Inventory</span>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">← Back to ATM</a>
+    </div>
+</nav>
+
+<div class="main-content">
+    <div class="inventory-container">
+        <h2>Store Inventory System</h2>
+
+        <div class="form-group">
+            <input type="text" id="itemName" placeholder="Item Name (e.g., RTX 4070 Ti)">
+            <input type="number" id="itemQty" placeholder="Quantity">
+            <input type="number" id="itemPrice" placeholder="Price (₱)">
+        </div>
+
+        <div class="actions">
+            <button class="btn-add" id="addBtn">Add Item</button>
+            <button class="btn-filter" id="filterBtn">Show Low Stock (&lt; 5)</button>
+            <button class="btn-reset" id="resetBtn">Show All Items</button>
+        </div>
+
+        <hr>
+
+        <h3>Current Stock Registry</h3>
+        <table id="inventoryTable">
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total Value</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+let inventoryDatabase = [
+    { name: "Ryzen 7 7800X3D CPU", qty: 12, price: 23500.00 },
+    { name: "NVIDIA RTX 4070 Super", qty: 3, price: 41990.00 },
+    { name: "Kingston Fury 32GB RAM", qty: 25, price: 6200.00 }
+];
+
+const displayInventory = function(itemsToDisplay) {
+    const tbody = document.querySelector("#inventoryTable tbody");
+    tbody.innerHTML = "";
+
+    itemsToDisplay.forEach(function(item) {
+        const totalValue = item.qty * item.price;
+        const isLow = item.qty < 5;
+        
+        tbody.innerHTML += `
+            <tr class="${isLow ? 'low-stock' : ''}">
+                <td>${item.name}</td>
+                <td>${item.qty}</td>
+                <td>₱${item.price.toFixed(2)}</td>
+                <td>₱${totalValue.toFixed(2)}</td>
+                <td>
+                    <span class="status-badge ${isLow ? 'status-low' : 'status-ok'}">
+                        ${isLow ? 'Low Stock' : 'In Stock'}
+                    </span>
+                </td>
+            </tr>
+        `;
+    });
+};
+
+document.getElementById("addBtn").addEventListener("click", function() {
+    const name = document.getElementById("itemName").value;
+    const qty = parseInt(document.getElementById("itemQty").value);
+    const price = parseFloat(document.getElementById("itemPrice").value);
+
+    if(!name || isNaN(qty) || isNaN(price) || qty < 0 || price < 0) {
+        alert("Please enter valid item details.");
+        return;
+    }
+
+    const computedTotal = qty * price;
+    const computedStatus = qty < 5 ? 'Low Stock' : 'In Stock';
+
+    const newItemPayload = {
+        dateAdded: new Date().toLocaleString(),
+        name: name,
+        qty: qty,
+        price: price,
+        totalValue: computedTotal,
+        status: computedStatus
+    };
+
+    inventoryDatabase.push({ name: name, qty: qty, price: price });
+    displayInventory(inventoryDatabase);
+    
+    document.getElementById("itemName").value = "";
+    document.getElementById("itemQty").value = "";
+    document.getElementById("itemPrice").value = "";
+
+    // Send to Google Sheets Routing macro
+    fetch("https://script.google.com/macros/s/AKfycbzb5Ot6ttFw5_1n1-sljqz6wW9cACkZD_4w3FyVS8VaED0i8OvAI3VDMkyNWT1R8GP9DQ/exec", {
+        method: "POST",
+        body: JSON.stringify(newItemPayload),
+        mode: "no-cors"
+    }).then(() => console.log("Inventory synced to Google Sheets tab successfully!"))
+      .catch(err => console.error("Sync transmission dropped: ", err));
+});
+
+document.getElementById("filterBtn").addEventListener("click", () => {
+    const lowStockItems = inventoryDatabase.filter(item => item.qty < 5);
+    displayInventory(lowStockItems);
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+    displayInventory(inventoryDatabase);
+});
+
+displayInventory(inventoryDatabase);
+</script>
+
+</body>
+</html>
